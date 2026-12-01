@@ -200,6 +200,74 @@ await check('trends return only zip, week and count', async () => {
   return fields.map((f) => f.name).join(',') === 'zip,week_start,report_count'
 })
 
+console.log('New report columns')
+await check('naloxone_doses defaults to unknown', async () => {
+  await anon(() => insertReport('79901'))
+  const { rows } = await staff(() => db.query(
+    `select naloxone_doses from public.reports order by reported_hour desc limit 1`
+  ))
+  return rows[0].naloxone_doses === 'unknown'
+})
+await check('naloxone_source defaults to unknown', async () => {
+  await anon(() => insertReport('79901'))
+  const { rows } = await staff(() => db.query(
+    `select naloxone_source from public.reports order by reported_hour desc limit 1`
+  ))
+  return rows[0].naloxone_source === 'unknown'
+})
+await check('police_present defaults to unknown', async () => {
+  await anon(() => insertReport('79901'))
+  const { rows } = await staff(() => db.query(
+    `select police_present from public.reports order by reported_hour desc limit 1`
+  ))
+  return rows[0].police_present === 'unknown'
+})
+await check('no_911_reason defaults to unknown', async () => {
+  await anon(() => insertReport('79901'))
+  const { rows } = await staff(() => db.query(
+    `select no_911_reason from public.reports order by reported_hour desc limit 1`
+  ))
+  return rows[0].no_911_reason === 'unknown'
+})
+await check('recent_release defaults to unknown', async () => {
+  await anon(() => insertReport('79901'))
+  const { rows } = await staff(() => db.query(
+    `select recent_release from public.reports order by reported_hour desc limit 1`
+  ))
+  return rows[0].recent_release === 'unknown'
+})
+await check('age_band defaults to unknown', async () => {
+  await anon(() => insertReport('79901'))
+  const { rows } = await staff(() => db.query(
+    `select age_band from public.reports order by reported_hour desc limit 1`
+  ))
+  return rows[0].age_band === 'unknown'
+})
+await check('knows_good_samaritan defaults to unknown', async () => {
+  await anon(() => insertReport('79901'))
+  const { rows } = await staff(() => db.query(
+    `select knows_good_samaritan from public.reports order by reported_hour desc limit 1`
+  ))
+  return rows[0].knows_good_samaritan === 'unknown'
+})
+await check('public_trends() does not expose age_band or recent_release', async () => {
+  const { fields } = await anon(() => db.query('select * from public.public_trends()'))
+  const names = fields.map((f) => f.name)
+  return !names.includes('age_band') && !names.includes('recent_release')
+})
+await check('anon can insert a report with all new columns set', () =>
+  anon(() => db.query(
+    `insert into public.reports (zip, naloxone_doses, naloxone_source, police_present,
+      no_911_reason, recent_release, age_band, knows_good_samaritan)
+     values ('79901', 'one', 'raep', 'yes', 'fear_of_police', 'detox', '25_34', 'yes')`
+  )).then(() => true)
+)
+await check('anon can insert a report with reporter prefer_not_to_say', () =>
+  anon(() => db.query(
+    `insert into public.reports (zip, reporter) values ('79901', 'prefer_not_to_say')`
+  )).then(() => true)
+)
+
 console.log(`\n${passed} passed, ${failed} failed`)
 await db.close()
 process.exit(failed ? 1 : 0)

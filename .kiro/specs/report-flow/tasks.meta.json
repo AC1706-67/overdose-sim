@@ -1,0 +1,189 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create the database migration file": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451357
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102457899
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102490110
+      }
+    ],
+    "2.1 Add new union types and update interfaces in `src/lib/types.ts`": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451412
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102492311
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102596592
+      }
+    ],
+    "3. Add database tests for the new columns": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451465
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102598878
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102653451
+      }
+    ],
+    "4. Checkpoint — run database tests": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451513
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102655719
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102680178
+      }
+    ],
+    "5. Add i18n strings for the report flow": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451551
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102682392
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102794739
+      }
+    ],
+    "6.1 Define internal types and pure logic functions": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451597
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102797581
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102865755
+      }
+    ],
+    "6.3 Build the ZIP step and page scaffold": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451657
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102868386
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796103286591
+      }
+    ],
+    "6.4 Implement the area, question, and optional steps": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451692
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796103289422
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796103417222
+      }
+    ],
+    "6.5 Implement submission and the thank-you screen": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451725
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796103419637
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796103498863
+      }
+    ],
+    "7. Final checkpoint — full build and test": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102451758
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796103501620
+      },
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796103852623
+      }
+    ],
+    "2. Update types and API layer": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796102596659
+      }
+    ],
+    "6. Build the Report.tsx multi-step flow": [
+      {
+        "executionId": "8ad2e525-c6f5-4a51-b62d-bf0a1288a89b",
+        "chatSessionId": "sess_23cb4d04-5f18-471a-bed8-4802312f985b",
+        "timestamp": 1796103498935
+      }
+    ]
+  }
+}

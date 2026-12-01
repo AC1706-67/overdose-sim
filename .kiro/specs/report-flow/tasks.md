@@ -11,7 +11,7 @@ foundation. No new npm dependencies are introduced.
 
 ## Tasks
 
-- [ ] 1. Create the database migration file
+- [x] 1. Create the database migration file
   - Create `supabase/migrations/20261130000000_report_columns.sql` as a new
     file (do NOT edit `20261113000000_init.sql`).
   - Define five new enum types: `naloxone_doses`, `naloxone_source`,
@@ -32,8 +32,8 @@ foundation. No new npm dependencies are introduced.
     existing text column is `zip`).
   - _Requirements: 1.1–1.11_
 
-- [ ] 2. Update types and API layer
-  - [ ] 2.1 Add new union types and update interfaces in `src/lib/types.ts`
+- [x] 2. Update types and API layer
+  - [x] 2.1 Add new union types and update interfaces in `src/lib/types.ts`
     - Add `NaloxoneDoses`, `NaloxoneSource`, `No911Reason`, `RecentRelease`,
       `AgeBand` as union types matching the migration's enum values exactly.
     - Update `ReporterType` to add `'prefer_not_to_say'` (the existing four
@@ -48,7 +48,7 @@ foundation. No new npm dependencies are introduced.
       `src/lib/types.ts` or `src/lib/api.ts`.
     - _Requirements: 2.10, 13.1_
 
-- [ ] 3. Add database tests for the new columns
+- [x] 3. Add database tests for the new columns
   - Extend `scripts/test-db.mjs` with a new `'New report columns'` section
     placed after the existing "Public trends" section.
   - Add a `check` for each of the seven new columns: insert a report without
@@ -64,12 +64,12 @@ foundation. No new npm dependencies are introduced.
     new fields set to explicit non-default values (confirms the grant).
   - _Requirements: 3.1–3.5_
 
-- [ ] 4. Checkpoint — run database tests
+- [x] 4. Checkpoint — run database tests
   - Run `npm run test:db` and confirm it exits with code 0. All existing
     tests must still pass. If any test fails, fix the migration or test
     additions before continuing. Ask if anything is unclear.
 
-- [ ] 5. Add i18n strings for the report flow
+- [x] 5. Add i18n strings for the report flow
   - Add all 73+ new keys to both the `en` and `es` objects in
     `src/i18n.tsx`, keeping the two maps structurally identical (every key in
     `en` has a matching key in `es`).
@@ -87,8 +87,8 @@ foundation. No new npm dependencies are introduced.
     automatically extends it.
   - _Requirements: 11.1–11.6_
 
-- [ ] 6. Build the Report.tsx multi-step flow
-  - [ ] 6.1 Define internal types and pure logic functions
+- [x] 6. Build the Report.tsx multi-step flow
+  - [x] 6.1 Define internal types and pure logic functions
     - Define `StepName` as a union type (all 18 values from the design's
       step sequence model) inside `Report.tsx` or a co-located module — no
       separate package.
@@ -142,7 +142,7 @@ foundation. No new npm dependencies are introduced.
       - **Validates: Requirements 4.2**
     - _Requirements: 4.2, 6.4, 7.2, 7.3, 7.5–7.7, 9.2_
 
-  - [ ] 6.3 Build the ZIP step and page scaffold
+  - [x] 6.3 Build the ZIP step and page scaffold
     - Replace the placeholder content in `src/pages/Report.tsx` with the
       full component scaffold: `useState` for `draft` (`ReportDraft`) and
       `stepIndex` (number), a `useRef` for the loaded ZIP list (loaded once in
@@ -161,7 +161,7 @@ foundation. No new npm dependencies are introduced.
     - Do NOT request location, camera, microphone, or notification permission.
     - _Requirements: 4.5–4.7, 5.1–5.5, 11.3, 12.5_
 
-  - [ ] 6.4 Implement the area, question, and optional steps
+  - [x] 6.4 Implement the area, question, and optional steps
     - Implement the area step: render each area name as a `.button`; a
       `.button-primary` "Skip" button at the top of `.actions` advances
       without selecting; selecting an area writes `draft.area_id` and
@@ -193,7 +193,7 @@ foundation. No new npm dependencies are introduced.
     - _Requirements: 4.1–4.5, 6.1–6.4, 7.1–7.10a, 8.1–8.6, 11.3–11.4,
       12.1–12.5_
 
-  - [ ] 6.5 Implement submission and the thank-you screen
+  - [x] 6.5 Implement submission and the thank-you screen
     - Implement `submitDraft()`: call `draftToReport(draft)` to build the
       `NewReport` object, then call `submitReport()` exactly once — do NOT
       chain `.select()`. Show the `reportSending` loading state and disable
@@ -212,7 +212,7 @@ foundation. No new npm dependencies are introduced.
     - All strings via `useLanguage()`.
     - _Requirements: 9.1–9.7, 10.1–10.8_
 
-- [ ] 7. Final checkpoint — full build and test
+- [x] 7. Final checkpoint — full build and test
   - Run `npm run test:db` and confirm exit code 0.
   - Run `npm run build` and confirm zero TypeScript and Vite errors.
   - Run `npm run lint` and confirm zero oxlint errors.

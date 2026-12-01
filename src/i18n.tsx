@@ -39,6 +39,141 @@ const en = {
 
   notFoundTitle: 'Page not found',
   notFoundHome: 'Go to the home page',
+
+  // Report flow — progress / navigation
+  reportBack: 'Back',
+  reportSkipSend: 'Skip and send',
+  reportOptionalMore: 'Answer a few more questions',
+
+  // Report flow — ZIP step
+  reportZipQuestion: 'What ZIP code did this happen in?',
+  reportZipPlaceholder: '5-digit ZIP',
+  reportZipNext: 'Next',
+  reportZipError: 'That ZIP code is not in our service area.',
+
+  // Report flow — area step
+  reportAreaQuestion: 'Which neighborhood?',
+  reportAreaSkip: 'Skip — not sure',
+
+  // Report flow — occurred step
+  reportOccurredQuestion: 'When did this happen?',
+  reportOccurredWithinHour: 'Within the last hour',
+  reportOccurredToday: 'Earlier today',
+  reportOccurredPastWeek: 'In the past week',
+
+  // Report flow — substance step
+  reportSubstanceQuestion: 'What substance was involved?',
+  reportSubstanceOpioid: 'Opioid (heroin, fentanyl, pills)',
+  reportSubstanceStimulant: 'Stimulant (meth, cocaine)',
+  reportSubstanceMixed: 'More than one',
+  reportSubstanceOther: 'Other',
+  reportSubstanceUnknown: 'Not sure',
+
+  // Report flow — setting step
+  reportSettingQuestion: 'Where did it happen?',
+  reportSettingHome: 'Home',
+  reportSettingOutdoors: 'Outdoors',
+  reportSettingVehicle: 'In a vehicle',
+  reportSettingShelter: 'Shelter or encampment',
+  reportSettingBusiness: 'Business or public building',
+  reportSettingOther: 'Other',
+  reportSettingUnknown: 'Not sure',
+
+  // Report flow — shared yes/no/not-sure
+  reportYes: 'Yes',
+  reportNo: 'No',
+  reportNotSure: 'Not sure',
+
+  // Report flow — naloxone used step
+  reportNaloxoneUsedQuestion: 'Was naloxone (Narcan) given?',
+
+  // Report flow — naloxone doses step
+  reportNaloxoneDosesQuestion: 'How many doses were given?',
+  reportNaloxoneDosesOne: 'One',
+  reportNaloxoneDosesTwo: 'Two',
+  reportNaloxoneDosesThreePlus: 'Three or more',
+  reportNaloxoneDosesUnknown: 'Not sure',
+
+  // Report flow — naloxone source step
+  reportNaloxoneSourceQuestion: 'Where did the naloxone come from?',
+  reportNaloxoneSourceRaep: 'Recovery Alliance El Paso (RAEP)',
+  reportNaloxoneSourcePharmacy: 'Pharmacy',
+  reportNaloxoneSourceVendingBox: 'Vending machine or box',
+  reportNaloxoneSourceFriendFamily: 'Friend or family',
+  reportNaloxoneSourceOther: 'Other',
+  reportNaloxoneSourceNa: 'Not applicable',
+  reportNaloxoneSourceUnknown: 'Not sure',
+
+  // Report flow — EMS called step
+  reportEmsQuestion: 'Was 911 called?',
+
+  // Report flow — police present step
+  reportPolicePresentQuestion: 'Did police show up?',
+
+  // Report flow — no-911 reason step
+  reportNo911Question: 'Why was 911 not called?',
+  reportNo911FearPolice: 'Fear of police',
+  reportNo911HandledIt: 'We handled it ourselves',
+  reportNo911NoPhone: 'No phone available',
+  reportNo911Other: 'Other reason',
+  reportNo911Na: 'Not applicable',
+  reportNo911Unknown: 'Not sure',
+
+  // Report flow — outcome step
+  reportOutcomeQuestion: 'What happened to the person who overdosed?',
+  reportOutcomeSurvived: 'They survived',
+  reportOutcomeDied: 'They died',
+  reportOutcomeUnknown: 'Not sure',
+
+  // Report flow — reporter step (5 choices, no "Not sure")
+  reportReporterQuestion: 'How are you connected to this?',
+  reportReporterWitness: 'I witnessed it',
+  reportReporterSelf: 'It happened to me',
+  reportReporterOutreach: 'I am an outreach worker',
+  reportReporterOther: 'Other',
+  reportReporterPreferNotToSay: 'Prefer not to say',
+
+  // Report flow — optional intro
+  reportOptionalTitle: 'A few more questions',
+  reportOptionalBody: 'These are optional. Tap "Skip and send" to send your report now.',
+
+  // Report flow — age band step
+  reportAgeBandQuestion: 'About how old was the person who overdosed?',
+  reportAgeBandNote: 'Best guess is fine.',
+  reportAgeBandUnder18: 'Under 18',
+  reportAgeBandYouth: '18 – 24',
+  reportAgeBandYoungAdult: '25 – 34',
+  reportAgeBandAdult: '35 – 54',
+  reportAgeBand55Plus: '55 or older',
+  reportAgeBandUnknown: 'Not sure',
+
+  // Report flow — recent release step
+  reportRecentReleaseQuestion: 'In the last 2 weeks, was the person recently out of jail, detox, or treatment?',
+  reportRecentReleaseJailPrison: 'Out of jail or prison',
+  reportRecentReleaseDetox: 'Out of detox',
+  reportRecentReleaseTreatment: 'Out of treatment',
+  reportRecentReleaseNone: 'None of these',
+  reportRecentReleaseUnknown: 'Not sure',
+
+  // Report flow — Good Samaritan awareness step
+  reportGsQuestion: 'Before today, did you know Texas law gives some protection to people who call 911 for an overdose?',
+
+  // Report flow — submission states
+  reportSending: 'Sending\u2026',
+  reportError: 'Something went wrong. Please try again.',
+  reportRetry: 'Try again',
+
+  // Report flow — thank-you screen
+  reportThanksTitle: 'Thank you for reporting.',
+  reportThanksBody: 'Your report helps outreach teams bring naloxone and support to where it is needed most.',
+  reportThanksNaloxoneTitle: 'Get free naloxone',
+  reportThanksNaloxoneBody: 'Recovery Alliance El Paso (RAEP) offers free naloxone kits.',
+  reportThanksNaloxoneLink: 'Visit RAEP',
+  gsCatTitle: 'Texas Good Samaritan Law',
+  gsCatBody: 'The Jessica Sosa Act may protect the first person who calls 911 — and the person who overdosed — from some drug possession charges. It applies only under specific conditions and does not cover all offenses. It is not a guarantee.',
+  gsCatDisclaimer: 'This is not legal advice.',
+  gsCatLinkLabel: 'Read the Texas law',
+  reportDone: 'Done',
 }
 
 export type StringKey = keyof typeof en
@@ -77,6 +212,141 @@ const es: Record<StringKey, string> = {
 
   notFoundTitle: 'Página no encontrada',
   notFoundHome: 'Ir a la página de inicio',
+
+  // Report flow — progress / navigation
+  reportBack: 'Atrás',
+  reportSkipSend: 'Saltar y enviar',
+  reportOptionalMore: 'Responder unas preguntas más',
+
+  // Report flow — ZIP step
+  reportZipQuestion: '¿En qué código postal pasó esto?',
+  reportZipPlaceholder: 'ZIP de 5 dígitos',
+  reportZipNext: 'Siguiente',
+  reportZipError: 'Ese código postal no está en nuestra área de servicio.',
+
+  // Report flow — area step
+  reportAreaQuestion: '¿En qué vecindario?',
+  reportAreaSkip: 'Saltar — no estoy seguro/a',
+
+  // Report flow — occurred step
+  reportOccurredQuestion: '¿Cuándo pasó esto?',
+  reportOccurredWithinHour: 'En la última hora',
+  reportOccurredToday: 'Más temprano hoy',
+  reportOccurredPastWeek: 'En la última semana',
+
+  // Report flow — substance step
+  reportSubstanceQuestion: '¿Qué sustancia estuvo involucrada?',
+  reportSubstanceOpioid: 'Opioide (heroína, fentanilo, pastillas)',
+  reportSubstanceStimulant: 'Estimulante (metanfetamina, cocaína)',
+  reportSubstanceMixed: 'Más de una',
+  reportSubstanceOther: 'Otra',
+  reportSubstanceUnknown: 'No estoy seguro/a',
+
+  // Report flow — setting step
+  reportSettingQuestion: '¿Dónde pasó?',
+  reportSettingHome: 'En casa',
+  reportSettingOutdoors: 'Al aire libre',
+  reportSettingVehicle: 'En un vehículo',
+  reportSettingShelter: 'Refugio o campamento',
+  reportSettingBusiness: 'Negocio o edificio público',
+  reportSettingOther: 'Otro lugar',
+  reportSettingUnknown: 'No estoy seguro/a',
+
+  // Report flow — shared yes/no/not-sure
+  reportYes: 'Sí',
+  reportNo: 'No',
+  reportNotSure: 'No estoy seguro/a',
+
+  // Report flow — naloxone used step
+  reportNaloxoneUsedQuestion: '¿Se dio naloxona (Narcan)?',
+
+  // Report flow — naloxone doses step
+  reportNaloxoneDosesQuestion: '¿Cuántas dosis se dieron?',
+  reportNaloxoneDosesOne: 'Una',
+  reportNaloxoneDosesTwo: 'Dos',
+  reportNaloxoneDosesThreePlus: 'Tres o más',
+  reportNaloxoneDosesUnknown: 'No estoy seguro/a',
+
+  // Report flow — naloxone source step
+  reportNaloxoneSourceQuestion: '¿De dónde vino la naloxona?',
+  reportNaloxoneSourceRaep: 'Recovery Alliance El Paso (RAEP)',
+  reportNaloxoneSourcePharmacy: 'Farmacia',
+  reportNaloxoneSourceVendingBox: 'Máquina expendedora o caja',
+  reportNaloxoneSourceFriendFamily: 'Amigo/a o familiar',
+  reportNaloxoneSourceOther: 'Otra fuente',
+  reportNaloxoneSourceNa: 'No aplica',
+  reportNaloxoneSourceUnknown: 'No estoy seguro/a',
+
+  // Report flow — EMS called step
+  reportEmsQuestion: '¿Se llamó al 911?',
+
+  // Report flow — police present step
+  reportPolicePresentQuestion: '¿Llegó la policía?',
+
+  // Report flow — no-911 reason step
+  reportNo911Question: '¿Por qué no se llamó al 911?',
+  reportNo911FearPolice: 'Miedo a la policía',
+  reportNo911HandledIt: 'Lo manejamos nosotros mismos',
+  reportNo911NoPhone: 'No había teléfono disponible',
+  reportNo911Other: 'Otra razón',
+  reportNo911Na: 'No aplica',
+  reportNo911Unknown: 'No estoy seguro/a',
+
+  // Report flow — outcome step
+  reportOutcomeQuestion: '¿Qué le pasó a la persona que tuvo la sobredosis?',
+  reportOutcomeSurvived: 'Sobrevivió',
+  reportOutcomeDied: 'Falleció',
+  reportOutcomeUnknown: 'No estoy seguro/a',
+
+  // Report flow — reporter step (5 choices, no "Not sure")
+  reportReporterQuestion: '¿Cómo estás relacionado/a con esto?',
+  reportReporterWitness: 'Fui testigo',
+  reportReporterSelf: 'Me pasó a mí',
+  reportReporterOutreach: 'Soy trabajador/a de alcance comunitario',
+  reportReporterOther: 'Otro',
+  reportReporterPreferNotToSay: 'Prefiero no decir',
+
+  // Report flow — optional intro
+  reportOptionalTitle: 'Unas preguntas más',
+  reportOptionalBody: 'Estas son opcionales. Toca "Saltar y enviar" para enviar tu reporte ahora.',
+
+  // Report flow — age band step
+  reportAgeBandQuestion: '¿Qué edad tenía aproximadamente la persona que tuvo la sobredosis?',
+  reportAgeBandNote: 'Una estimación está bien.',
+  reportAgeBandUnder18: 'Menos de 18',
+  reportAgeBandYouth: '18 – 24',
+  reportAgeBandYoungAdult: '25 – 34',
+  reportAgeBandAdult: '35 – 54',
+  reportAgeBand55Plus: '55 o más',
+  reportAgeBandUnknown: 'No estoy seguro/a',
+
+  // Report flow — recent release step
+  reportRecentReleaseQuestion: 'En las últimas 2 semanas, ¿la persona salió recientemente de la cárcel, desintoxicación o tratamiento?',
+  reportRecentReleaseJailPrison: 'Salió de la cárcel o prisión',
+  reportRecentReleaseDetox: 'Salió de desintoxicación',
+  reportRecentReleaseTreatment: 'Salió de tratamiento',
+  reportRecentReleaseNone: 'Ninguna de estas',
+  reportRecentReleaseUnknown: 'No estoy seguro/a',
+
+  // Report flow — Good Samaritan awareness step
+  reportGsQuestion: 'Antes de hoy, ¿sabías que la ley de Texas protege en parte a las personas que llaman al 911 por una sobredosis?',
+
+  // Report flow — submission states
+  reportSending: 'Enviando\u2026',
+  reportError: 'Algo salió mal. Por favor, inténtalo de nuevo.',
+  reportRetry: 'Intentar de nuevo',
+
+  // Report flow — thank-you screen
+  reportThanksTitle: 'Gracias por reportar.',
+  reportThanksBody: 'Tu reporte ayuda a los equipos de alcance a llevar naloxona y apoyo a donde más se necesita.',
+  reportThanksNaloxoneTitle: 'Consigue naloxona gratis',
+  reportThanksNaloxoneBody: 'Recovery Alliance El Paso (RAEP) ofrece kits de naloxona gratis.',
+  reportThanksNaloxoneLink: 'Visitar RAEP',
+  gsCatTitle: 'Ley del Buen Samaritano de Texas',
+  gsCatBody: 'La Ley Jessica Sosa puede proteger a la primera persona que llama al 911 — y a la persona que tuvo la sobredosis — de algunos cargos por posesión de drogas. Solo aplica bajo condiciones específicas y no cubre todos los delitos. No es una garantía.',
+  gsCatDisclaimer: 'Esto no es asesoramiento legal.',
+  gsCatLinkLabel: 'Leer la ley de Texas',
+  reportDone: 'Listo',
 }
 
 const strings: Record<Lang, Record<StringKey, string>> = { en, es }

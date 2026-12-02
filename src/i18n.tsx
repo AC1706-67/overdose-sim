@@ -44,6 +44,9 @@ const en = {
   reportBack: 'Back',
   reportSkipSend: 'Skip and send',
   reportOptionalMore: 'Answer a few more questions',
+  reportStep: 'Step',
+  reportStepOf: 'of',
+  reportServiceUnavailable: 'Service is temporarily unavailable. Please try again.',
 
   // Report flow — ZIP step
   reportZipQuestion: 'What ZIP code did this happen in?',
@@ -217,6 +220,9 @@ const es: Record<StringKey, string> = {
   reportBack: 'Atrás',
   reportSkipSend: 'Saltar y enviar',
   reportOptionalMore: 'Responder unas preguntas más',
+  reportStep: 'Paso',
+  reportStepOf: 'de',
+  reportServiceUnavailable: 'El servicio no está disponible ahora. Por favor, intente de nuevo.',
 
   // Report flow — ZIP step
   reportZipQuestion: '¿En qué código postal pasó esto?',

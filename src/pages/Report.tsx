@@ -19,6 +19,43 @@ import type {
 } from '../lib/types'
 
 // ---------------------------------------------------------------------------
+// StepWrapper — module-level so React never sees it as a new type on re-render
+// ---------------------------------------------------------------------------
+
+interface StepWrapperProps {
+  pct: number
+  showBack: boolean
+  onBack: () => void
+  backLabel: string
+  stepLabel: string
+  children: React.ReactNode
+}
+
+function StepWrapper({ pct, showBack, onBack, backLabel, stepLabel, children }: StepWrapperProps) {
+  return (
+    <section className="page">
+      <progress
+        value={pct}
+        max={1}
+        aria-label={stepLabel}
+        style={{ width: '100%', marginBottom: '8px' }}
+      />
+      <p className="note" aria-hidden="true">
+        {stepLabel}
+      </p>
+      {showBack && (
+        <button type="button" className="button" onClick={onBack}>
+          {backLabel}
+        </button>
+      )}
+      {children}
+    </section>
+  )
+}
+
+
+
+// ---------------------------------------------------------------------------
 // Step sequence model
 // ---------------------------------------------------------------------------
 
@@ -258,30 +295,14 @@ export function Report() {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Shared step wrapper (not used for thankyou)
-  // ---------------------------------------------------------------------------
-
-  function StepWrapper({ children }: { children: React.ReactNode }) {
-    return (
-      <section className="page">
-        <progress
-          value={pct}
-          max={1}
-          aria-label={`Step ${stepNumber} of ${totalSteps}`}
-          style={{ width: '100%', marginBottom: '8px' }}
-        />
-        <p className="note" aria-hidden="true">
-          Step {stepNumber} of {totalSteps}
-        </p>
-        {stepIndex > 0 && currentStep !== 'thankyou' && (
-          <button type="button" className="button" onClick={goBack}>
-            {t('reportBack')}
-          </button>
-        )}
-        {children}
-      </section>
-    )
+  // Computed wrapper props — passed to the module-level StepWrapper on every render
+  const stepLabel = `${t('reportStep')} ${stepNumber} ${t('reportStepOf')} ${totalSteps}`
+  const wrapperProps = {
+    pct,
+    showBack: stepIndex > 0 && currentStep !== 'thankyou',
+    onBack: goBack,
+    backLabel: t('reportBack'),
+    stepLabel,
   }
 
   // ---------------------------------------------------------------------------
@@ -292,7 +313,7 @@ export function Report() {
     return (
       <section className="page">
         <h1>{t('reportTitle')}</h1>
-        <p>Service is temporarily unavailable. Please try again.</p>
+        <p>{t('reportServiceUnavailable')}</p>
         <div className="actions">
           <button type="button" className="button button-primary" onClick={() => void loadZipCodes()}>
             {t('reportRetry')}
@@ -315,7 +336,7 @@ export function Report() {
   switch (currentStep) {
     case 'zip':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <form
             onSubmit={e => {
               e.preventDefault()
@@ -362,7 +383,7 @@ export function Report() {
 
     case 'area':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportAreaQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button button-primary" onClick={() => advance({ area_id: null })}>
@@ -384,7 +405,7 @@ export function Report() {
 
     case 'occurred':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportOccurredQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ occurred: 'within_hour' })}>
@@ -402,7 +423,7 @@ export function Report() {
 
     case 'substance':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportSubstanceQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ substance: 'opioid' })}>
@@ -426,7 +447,7 @@ export function Report() {
 
     case 'setting':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportSettingQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ setting: 'home' })}>
@@ -456,7 +477,7 @@ export function Report() {
 
     case 'naloxone_used':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportNaloxoneUsedQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ naloxone_used: 'yes' })}>
@@ -474,7 +495,7 @@ export function Report() {
 
     case 'naloxone_doses':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportNaloxoneDosesQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ naloxone_doses: 'one' })}>
@@ -495,7 +516,7 @@ export function Report() {
 
     case 'naloxone_source':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportNaloxoneSourceQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ naloxone_source: 'raep' })}>
@@ -525,7 +546,7 @@ export function Report() {
 
     case 'ems_called':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportEmsQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ ems_called: 'yes' })}>
@@ -543,7 +564,7 @@ export function Report() {
 
     case 'police_present':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportPolicePresentQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ police_present: 'yes' })}>
@@ -561,7 +582,7 @@ export function Report() {
 
     case 'no_911_reason':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportNo911Question')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ no_911_reason: 'fear_of_police' })}>
@@ -588,7 +609,7 @@ export function Report() {
 
     case 'outcome':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportOutcomeQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ outcome: 'survived' })}>
@@ -606,7 +627,7 @@ export function Report() {
 
     case 'reporter':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportReporterQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ reporter: 'witness' })}>
@@ -630,7 +651,7 @@ export function Report() {
 
     case 'optional_intro':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportOptionalTitle')}</h1>
           <p className="lead">{t('reportOptionalBody')}</p>
           <div className="actions">
@@ -650,7 +671,7 @@ export function Report() {
 
     case 'age_band':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportAgeBandQuestion')}</h1>
           <p className="note">{t('reportAgeBandNote')}</p>
           <div className="actions">
@@ -678,7 +699,7 @@ export function Report() {
 
     case 'recent_release':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportRecentReleaseQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" onClick={() => advance({ recent_release: 'jail_prison' })}>
@@ -702,7 +723,7 @@ export function Report() {
 
     case 'knows_good_samaritan':
       return (
-        <StepWrapper>
+        <StepWrapper {...wrapperProps}>
           <h1>{t('reportGsQuestion')}</h1>
           <div className="actions">
             <button type="button" className="button" disabled={submitting}

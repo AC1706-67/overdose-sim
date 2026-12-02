@@ -37,6 +37,23 @@ export async function getPublicTrends(weeks = 12): Promise<TrendRow[]> {
   return data as TrendRow[]
 }
 
+/** Returns a map of ZIP code → label for fast alert label lookup. */
+export async function getZipCodeMap(): Promise<Map<string, string>> {
+  const zips = await getZipCodes()
+  return new Map(zips.map(z => [z.zip, z.label]))
+}
+
+/** Returns a map of area id → name for fast alert neighborhood lookup. */
+export async function getAreaMap(): Promise<Map<number, string>> {
+  const { data, error } = await supabase
+    .from('areas')
+    .select('id, name')
+    .eq('active', true)
+    .order('name')
+  if (error) throw error
+  return new Map((data as { id: number; name: string }[]).map(a => [a.id, a.name]))
+}
+
 // ---------------------------------------------------------------------------
 // Staff sign-in
 // ---------------------------------------------------------------------------

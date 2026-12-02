@@ -177,6 +177,89 @@ const en = {
   gsCatDisclaimer: 'This is not legal advice.',
   gsCatLinkLabel: 'Read the Texas law',
   reportDone: 'Done',
+
+  // Staff dashboard — authentication
+  staffSignInTitle: 'Staff Sign In',
+  staffEmail: 'Email',
+  staffPassword: 'Password',
+  staffSignInButton: 'Sign in',
+  staffSignInError: 'Sign-in failed. Check your email and password.',
+  staffSignOut: 'Sign out',
+  staffNotAuthorized: "You don't have access to this page.",
+  staffSigningIn: 'Signing in\u2026',
+
+  // Staff dashboard — layout headings
+  staffDashboardTitle: 'Staff Dashboard',
+  staffAlertsTitle: 'Live Alerts',
+  staffReportsTitle: 'Recent Reports (7 days)',
+  staffPatternsTitle: 'Patterns (90 days)',
+
+  // Staff dashboard — alerts panel
+  staffNoAlerts: 'No active alerts',
+  staffAlertZip: 'ZIP',
+  staffAlertNeighborhood: 'Neighborhood',
+  staffAlertCount: 'Reports',
+  staffAlertOpened: 'Opened',
+  staffAlertAcknowledge: 'Acknowledge',
+  staffAlertResolve: 'Resolve',
+  staffAlertStatusOpen: 'Open',
+  staffAlertStatusAcknowledged: 'Acknowledged',
+  staffHoursAgo: 'hours ago',
+  staffMinutesAgo: 'minutes ago',
+  staffDaysAgo: 'days ago',
+  staffJustNow: 'Just now',
+
+  // Staff dashboard — recent reports table headers
+  staffReportTime: 'Time',
+  staffReportZip: 'ZIP',
+  staffReportNeighborhood: 'Neighborhood',
+  staffReportSubstance: 'Substance',
+  staffReportNaloxone: 'Naloxone',
+  staffReport911: '911',
+  staffReportOutcome: 'Outcome',
+  staffReportNone: '\u2014',
+
+  // Staff dashboard — patterns section headings
+  staffPatternsDayOfWeek: 'By day of week',
+  staffPatternsTimeOfDay: 'By time of day',
+  staffPatternsPartOfMonth: 'By part of month',
+  staffPatternsEms: '911 called',
+  staffPatternsPolice: 'Police present (when 911 called)',
+  staffPatternsNo911: 'Why 911 was not called',
+  staffPatternsNaloxoneSource: 'Where naloxone came from',
+  staffPatternsNaloxoneDoses: 'Naloxone doses given',
+  staffPatternsAgeBand: 'Age of person who overdosed (county-wide)',
+  staffPatternsRecentRelease: 'Recent release from jail, detox, or treatment (county-wide)',
+  staffPatternsGoodSamaritan: 'Knew about Good Samaritan law (county-wide)',
+  staffPatternsGsCalled911: 'Among those who called 911',
+  staffPatternsGsDidNotCall: 'Among those who did not call 911',
+  staffPatternsHidden: 'Fewer than 3, hidden',
+  staffPatternsTimeNote: 'Based on reports filed within the hour or same day only.',
+
+  // Staff dashboard — day-of-week labels
+  staffDaySun: 'Sunday',
+  staffDayMon: 'Monday',
+  staffDayTue: 'Tuesday',
+  staffDayWed: 'Wednesday',
+  staffDayThu: 'Thursday',
+  staffDayFri: 'Friday',
+  staffDaySat: 'Saturday',
+
+  // Staff dashboard — time-of-day labels
+  staffTimeOvernight: 'Overnight (12am\u20136am)',
+  staffTimeMorning: 'Morning (6am\u201312pm)',
+  staffTimeAfternoon: 'Afternoon (12pm\u20136pm)',
+  staffTimeEvening: 'Evening (6pm\u201312am)',
+
+  // Staff dashboard — part-of-month labels
+  staffPartEarly: '1st\u20133rd',
+  staffPartMid: '4th\u201315th',
+  staffPartLate: '16th\u2013end',
+
+  // Staff dashboard — loading states
+  staffLoading: 'Loading\u2026',
+  staffLoadError: 'Failed to load. Please try again.',
+  staffRetry: 'Retry',
 }
 
 export type StringKey = keyof typeof en
@@ -353,6 +436,89 @@ const es: Record<StringKey, string> = {
   gsCatDisclaimer: 'Esto no es asesoramiento legal.',
   gsCatLinkLabel: 'Leer la ley de Texas',
   reportDone: 'Listo',
+
+  // Staff dashboard — authentication
+  staffSignInTitle: 'Acceso del personal',
+  staffEmail: 'Correo electrónico',
+  staffPassword: 'Contraseña',
+  staffSignInButton: 'Iniciar sesión',
+  staffSignInError: 'Error al iniciar sesión. Verifique su correo y contraseña.',
+  staffSignOut: 'Cerrar sesión',
+  staffNotAuthorized: 'No tienes acceso a esta página.',
+  staffSigningIn: 'Iniciando sesión\u2026',
+
+  // Staff dashboard — layout headings
+  staffDashboardTitle: 'Panel del personal',
+  staffAlertsTitle: 'Alertas en vivo',
+  staffReportsTitle: 'Reportes recientes (7 días)',
+  staffPatternsTitle: 'Patrones (90 días)',
+
+  // Staff dashboard — alerts panel
+  staffNoAlerts: 'No hay alertas activas',
+  staffAlertZip: 'ZIP',
+  staffAlertNeighborhood: 'Vecindario',
+  staffAlertCount: 'Reportes',
+  staffAlertOpened: 'Abierta',
+  staffAlertAcknowledge: 'Reconocer',
+  staffAlertResolve: 'Resolver',
+  staffAlertStatusOpen: 'Abierta',
+  staffAlertStatusAcknowledged: 'Reconocida',
+  staffHoursAgo: 'horas atrás',
+  staffMinutesAgo: 'minutos atrás',
+  staffDaysAgo: 'días atrás',
+  staffJustNow: 'Ahora mismo',
+
+  // Staff dashboard — recent reports table headers
+  staffReportTime: 'Hora',
+  staffReportZip: 'ZIP',
+  staffReportNeighborhood: 'Vecindario',
+  staffReportSubstance: 'Sustancia',
+  staffReportNaloxone: 'Naloxona',
+  staffReport911: '911',
+  staffReportOutcome: 'Resultado',
+  staffReportNone: '\u2014',
+
+  // Staff dashboard — patterns section headings
+  staffPatternsDayOfWeek: 'Por día de la semana',
+  staffPatternsTimeOfDay: 'Por hora del día',
+  staffPatternsPartOfMonth: 'Por parte del mes',
+  staffPatternsEms: '911 llamado',
+  staffPatternsPolice: 'Presencia policial (cuando se llamó al 911)',
+  staffPatternsNo911: 'Por qué no se llamó al 911',
+  staffPatternsNaloxoneSource: 'De dónde vino la naloxona',
+  staffPatternsNaloxoneDoses: 'Dosis de naloxona administradas',
+  staffPatternsAgeBand: 'Edad de la persona que tuvo la sobredosis (todo el condado)',
+  staffPatternsRecentRelease: 'Salida reciente de cárcel, desintoxicación o tratamiento (todo el condado)',
+  staffPatternsGoodSamaritan: 'Conocía la ley del Buen Samaritano (todo el condado)',
+  staffPatternsGsCalled911: 'Entre quienes llamaron al 911',
+  staffPatternsGsDidNotCall: 'Entre quienes no llamaron al 911',
+  staffPatternsHidden: 'Menos de 3, oculto',
+  staffPatternsTimeNote: 'Basado solo en reportes del mismo día o última hora.',
+
+  // Staff dashboard — day-of-week labels
+  staffDaySun: 'Domingo',
+  staffDayMon: 'Lunes',
+  staffDayTue: 'Martes',
+  staffDayWed: 'Miércoles',
+  staffDayThu: 'Jueves',
+  staffDayFri: 'Viernes',
+  staffDaySat: 'Sábado',
+
+  // Staff dashboard — time-of-day labels
+  staffTimeOvernight: 'Madrugada (12am\u20136am)',
+  staffTimeMorning: 'Mañana (6am\u201312pm)',
+  staffTimeAfternoon: 'Tarde (12pm\u20136pm)',
+  staffTimeEvening: 'Noche (6pm\u201312am)',
+
+  // Staff dashboard — part-of-month labels
+  staffPartEarly: '1\u20133',
+  staffPartMid: '4\u201315',
+  staffPartLate: '16\u2013fin',
+
+  // Staff dashboard — loading states
+  staffLoading: 'Cargando\u2026',
+  staffLoadError: 'No se pudo cargar. Por favor, intente de nuevo.',
+  staffRetry: 'Reintentar',
 }
 
 const strings: Record<Lang, Record<StringKey, string>> = { en, es }

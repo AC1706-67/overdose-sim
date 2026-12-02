@@ -164,6 +164,8 @@ const en = {
   // Report flow — submission states
   reportSending: 'Sending\u2026',
   reportError: 'Something went wrong. Please try again.',
+  reportRateLimited: 'Too many reports from this area right now. Please try again later. If someone needs help, call 911.',
+  reportZipLabel: 'ZIP code',
   reportRetry: 'Try again',
 
   // Report flow — thank-you screen
@@ -423,6 +425,8 @@ const es: Record<StringKey, string> = {
   // Report flow — submission states
   reportSending: 'Enviando\u2026',
   reportError: 'Algo salió mal. Por favor, inténtalo de nuevo.',
+  reportRateLimited: 'Hay demasiados reportes de esta zona en este momento. Por favor, inténtalo más tarde. Si alguien necesita ayuda, llama al 911.',
+  reportZipLabel: 'Código postal',
   reportRetry: 'Intentar de nuevo',
 
   // Report flow — thank-you screen

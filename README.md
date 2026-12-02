@@ -1,3 +1,5 @@
+[![CI](https://github.com/AC1706-67/overdose-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/AC1706-67/overdose-sim/actions/workflows/ci.yml)
+
 # Overdose SIM: Street Impact Meter
 
 Anonymous overdose reporting for El Paso County, Texas.
@@ -69,6 +71,18 @@ insert into public.staff (user_id) values ('<the user id>');
 Import the repo in Vercel, add `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_PUBLISHABLE_KEY` as environment variables, and deploy.
 `vercel.json` routes every path to the app.
+
+## Keep-alive
+
+A GitHub Action (.github/workflows/keep-alive.yml) calls the public
+public_trends function every Monday and Thursday so Supabase does not pause
+the project. It only reads. In GitHub, go to Settings > Secrets and variables >
+Actions and add two repository secrets:
+
+- SUPABASE_URL: the project URL, for example https://<project-ref>.supabase.co
+- SUPABASE_PUBLISHABLE_KEY: the sb_publishable_... key (never service_role)
+
+You can also run it by hand from the Actions tab.
 
 ## Status
 

@@ -78,11 +78,11 @@ function AlertCard({ alert, zipMap, areaMap, maxCount, onAcknowledge, onResolve,
       </div>
       <div className="actions" style={{ gridTemplateColumns: '1fr 1fr' }}>
         {alert.status === 'open' && (
-          <button type="button" className="button" onClick={() => onAcknowledge(alert.id)}>
+          <button type="button" className="button" aria-label={`${t('staffAlertAcknowledge')} ${alert.zip}`} onClick={() => onAcknowledge(alert.id)}>
             {t('staffAlertAcknowledge')}
           </button>
         )}
-        <button type="button" className="button button-primary" onClick={() => onResolve(alert.id)}>
+        <button type="button" className="button button-primary" aria-label={`${t('staffAlertResolve')} ${alert.zip}`} onClick={() => onResolve(alert.id)}>
           {t('staffAlertResolve')}
         </button>
       </div>
@@ -112,7 +112,7 @@ function RecentReportsTable({ reports, areaMap, t }: RecentReportsTableProps) {
             {[t('staffReportTime'), t('staffReportZip'), t('staffReportNeighborhood'),
               t('staffReportSubstance'), t('staffReportNaloxone'), t('staffReport911'), t('staffReportOutcome')]
               .map(h => (
-                <th key={h} style={{ textAlign: 'left', padding: '8px 6px', borderBottom: '2px solid var(--line)', whiteSpace: 'nowrap' }}>{h}</th>
+                <th key={h} scope="col" style={{ textAlign: 'left', padding: '8px 6px', borderBottom: '2px solid var(--line)', whiteSpace: 'nowrap' }}>{h}</th>
               ))}
           </tr>
         </thead>
@@ -257,29 +257,29 @@ function SignInForm({ onSuccess }: SignInFormProps) {
       <h1>{t('staffSignInTitle')}</h1>
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '400px' }}>
         <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span>{t('staffEmail')}</span>
+          <span className="field-label">{t('staffEmail')}</span>
           <input
             type="email"
             value={email}
             onChange={e => setEmail(e.target.value)}
             required
             autoComplete="email"
-            style={{ fontSize: '1rem', padding: '10px', border: '2px solid var(--line)', borderRadius: 'var(--radius)' }}
+            className="field"
           />
         </label>
         <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span>{t('staffPassword')}</span>
+          <span className="field-label">{t('staffPassword')}</span>
           <input
             type="password"
             value={password}
             onChange={e => setPassword(e.target.value)}
             required
             autoComplete="current-password"
-            style={{ fontSize: '1rem', padding: '10px', border: '2px solid var(--line)', borderRadius: 'var(--radius)' }}
+            className="field"
           />
         </label>
         {error && (
-          <p role="alert" className="note" style={{ color: 'red' }}>
+          <p role="alert" className="note error">
             {t('staffSignInError')}
           </p>
         )}
@@ -405,7 +405,7 @@ export function Staff() {
   if (authState === 'loading' || authState === 'signed_in_checking') {
     return (
       <section className="page">
-        <p>{t('staffLoading')}</p>
+        <p role="status">{t('staffLoading')}</p>
       </section>
     )
   }
@@ -439,7 +439,7 @@ export function Staff() {
 
       {loadError && (
         <div>
-          <p role="alert" className="note" style={{ color: 'red' }}>{t('staffLoadError')}</p>
+          <p role="alert" className="note error">{t('staffLoadError')}</p>
           <div className="actions">
             <button type="button" className="button button-primary" onClick={() => void loadDashboard()}>
               {t('staffRetry')}
@@ -448,7 +448,7 @@ export function Staff() {
         </div>
       )}
 
-      {!dataLoaded && !loadError && <p className="note">{t('staffLoading')}</p>}
+      {!dataLoaded && !loadError && <p className="note" role="status">{t('staffLoading')}</p>}
 
       {dataLoaded && (
         <>

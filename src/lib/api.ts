@@ -21,13 +21,25 @@ export async function getAreas(zip: string): Promise<Area[]> {
   return data
 }
 
+/** The database turned a report away because this ZIP or the county hit its hourly limit. */
+export class RateLimitedError extends Error {
+  constructor() {
+    super('rate_limited')
+    this.name = 'RateLimitedError'
+  }
+}
+
 /**
  * Send one anonymous report. The public cannot read reports, so never chain
  * .select() here; the insert would fail.
+ * Throws RateLimitedError when the hourly limit is reached.
  */
 export async function submitReport(report: NewReport): Promise<void> {
   const { error } = await supabase.from('reports').insert(report)
-  if (error) throw error
+  if (error) {
+    if (error.message === 'rate_limited') throw new RateLimitedError()
+    throw error
+  }
 }
 
 /** Weekly counts per ZIP. Groups under 3 are already removed by the database. */

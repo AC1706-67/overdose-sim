@@ -268,6 +268,100 @@ await check('anon can insert a report with reporter prefer_not_to_say', () =>
   )).then(() => true)
 )
 
+console.log('Spam protection')
+const setLimits = (perZip, perHour) =>
+  db.query('update public.alert_config set max_reports_per_zip_hour = $1, max_reports_per_hour = $2', [perZip, perHour])
+const resetLimits = () => setLimits(20, 200)
+const isRateLimited = async (fn) => {
+  try {
+    await fn()
+    return false
+  } catch (err) {
+    return err.message === 'rate_limited' && err.code === 'P0001'
+  }
+}
+const hourCount = async (zip) =>
+  (await db.query(
+    `select count(*)::int as n from public.reports
+     where reported_hour = date_trunc('hour', now()) and ($1::text is null or zip = $1)`, [zip])).rows[0].n
+
+await check('limits default to 20 per ZIP and 200 overall', async () => {
+  const { rows } = await db.query('select * from public.alert_config')
+  return rows[0].max_reports_per_zip_hour === 20 && rows[0].max_reports_per_hour === 200
+})
+await check('limits cannot be set below 1', async () => {
+  const a = await fails(() => setLimits(0, 200))
+  const b = await fails(() => setLimits(20, 0))
+  return a && b
+})
+await check('under the ZIP limit, reports go through', async () => {
+  await setLimits(3, 200)
+  const ok = await anon(async () => {
+    for (let i = 0; i < 3; i++) await insertReport('79911')
+    return true
+  })
+  return ok && (await hourCount('79911')) === 3
+})
+await check('at the ZIP limit, the next report is rejected as rate_limited', async () => {
+  const rejected = await anon(() => isRateLimited(() => insertReport('79911')))
+  return rejected && (await hourCount('79911')) === 3
+})
+await check('a different ZIP still works when another ZIP is at its limit', () =>
+  anon(async () => (await insertReport('79912'), true)))
+await check('limits are read from alert_config on every insert', async () => {
+  await setLimits(4, 200)
+  const allowed = await anon(async () => (await insertReport('79911'), true))
+  const blocked = await anon(() => isRateLimited(() => insertReport('79911')))
+  await setLimits(3, 200)
+  await setLimits(3, 200)
+  const loweredAgain = await anon(() => isRateLimited(() => insertReport('79911')))
+  await resetLimits()
+  return allowed && blocked && loweredAgain
+})
+await check('the overall hourly limit blocks every ZIP', async () => {
+  const total = await hourCount(null)
+  await setLimits(20, total)
+  const blocked = await anon(() => isRateLimited(() => insertReport('79924')))
+  await setLimits(20, total + 1)
+  const allowed = await anon(async () => (await insertReport('79924'), true))
+  const blockedAgain = await anon(() => isRateLimited(() => insertReport('79925')))
+  return blocked && allowed && blockedAgain
+})
+await check('a rejected report is not stored', async () => {
+  const before = await hourCount(null)
+  await setLimits(1, 200)
+  await anon(() => isRateLimited(() => insertReport('79924')))
+  await resetLimits()
+  return (await hourCount(null)) === before
+})
+await check('bad ZIPs are still rejected for their own reason, not rate_limited', async () => {
+  await setLimits(1, 1)
+  const notRateLimited = await anon(async () => {
+    try {
+      await insertReport('90210')
+      return false
+    } catch (err) {
+      return err.message !== 'rate_limited'
+    }
+  })
+  await resetLimits()
+  return notRateLimited
+})
+await check('the rate limit function is not callable by the public', () =>
+  anon(() => fails(() => db.query('select public.reports_rate_limit()'))))
+await check('the public still cannot read reports', () =>
+  anon(() => fails(() => db.query('select * from public.reports'))))
+await check('the public still cannot read alert_config', () =>
+  anon(() => fails(() => db.query('select * from public.alert_config'))))
+await check('reports still have no column about the reporter', async () => {
+  const { rows } = await db.query(`
+    select column_name from information_schema.columns
+    where table_schema = 'public' and table_name = 'reports'
+      and column_name ~* '(^ip|_ip|ip_|device|agent|fingerprint|user|session)'`)
+  return rows.length === 0
+})
+await resetLimits()
+
 console.log(`\n${passed} passed, ${failed} failed`)
 await db.close()
 process.exit(failed ? 1 : 0)

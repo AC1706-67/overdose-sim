@@ -9,7 +9,8 @@
   --accent-text: #ffffff;
   --alert-bg: #8a1c1c;
   --alert-text: #ffffff;
-  --focus: #f2b705;
+  --focus: #0b3d91; /* 9.6:1 on the page background (was yellow, 1.7:1) */
+  --error: #8a1c1c; /* 8.9:1 on the page background */
   --radius: 12px;
   --tap: 56px;
 
@@ -36,6 +37,9 @@ a {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+.emergency :focus-visible {
+  outline-color: var(--alert-text);
 }
 
 .skip-link {
@@ -100,9 +104,10 @@ a {
 .lang-toggle {
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: var(--radius);
   background: transparent;
+  color: var(--text);
   font: inherit;
   cursor: pointer;
 }
@@ -182,4 +187,57 @@ main {
 }
 .never-list li {
   margin-bottom: 6px;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Form fields: a visible label above every input, and a border that can be seen */
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.field {
+  min-height: 48px;
+  padding: 10px;
+  border: 2px solid var(--muted);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+}
+.field::placeholder {
+  color: var(--muted);
+}
+.field-zip {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px;
+  font-size: 1.5rem;
+}
+
+/* Error text: dark red, not the plain red keyword (3.8:1 on the page background) */
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* Stand-alone links get a 44px tap target */
+.link-block {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

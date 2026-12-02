@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { useLanguage } from '../i18n'
-import { getZipCodes, getAreas, submitReport } from '../lib/api'
+import { getZipCodes, getAreas, submitReport, RateLimitedError } from '../lib/api'
 import type { ZipCode, Area } from '../lib/types'
 import type {
   AgeBand,
@@ -208,6 +208,7 @@ export function Report() {
   // Submission state
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(false)
+  const [rateLimited, setRateLimited] = useState(false)
   const navigate = useNavigate()
 
   // ZIP step local state
@@ -225,6 +226,19 @@ export function Report() {
   useEffect(() => {
     void loadZipCodes()
   }, [])
+
+  // Move keyboard focus to the new step's heading whenever the step changes.
+  // Skipped on first load so the page does not steal focus.
+  const previousStepIndex = useRef(stepIndex)
+  useEffect(() => {
+    if (previousStepIndex.current === stepIndex) return
+    previousStepIndex.current = stepIndex
+    const heading = document.querySelector<HTMLElement>('main h1')
+    if (heading) {
+      heading.setAttribute('tabindex', '-1')
+      heading.focus()
+    }
+  }, [stepIndex])
 
   async function loadZipCodes() {
     try {
@@ -252,14 +266,16 @@ export function Report() {
     const report = draftToReport(finalDraft)
     setSubmitting(true)
     setSubmitError(false)
+    setRateLimited(false)
     try {
       await submitReport(report)   // NEVER chain .select() here
       setDraft(finalDraft)
       // Navigate to thankyou by jumping to the last step in the sequence
       const seq = stepSequence(finalDraft)
       setStepIndex(seq.indexOf('thankyou'))
-    } catch {
-      setSubmitError(true)
+    } catch (err) {
+      if (err instanceof RateLimitedError) setRateLimited(true)
+      else setSubmitError(true)
     } finally {
       setSubmitting(false)
     }
@@ -344,7 +360,11 @@ export function Report() {
             }}
           >
             <h1>{t('reportZipQuestion')}</h1>
+            <label htmlFor="zip-input" className="field-label">
+              {t('reportZipLabel')}
+            </label>
             <input
+              id="zip-input"
               type="tel"
               inputMode="numeric"
               pattern="[0-9]{5}"
@@ -352,19 +372,11 @@ export function Report() {
               value={zipInput}
               onChange={e => handleZipChange(e.target.value)}
               placeholder={t('reportZipPlaceholder')}
-              style={{
-                fontSize: '1.5rem',
-                padding: '12px',
-                width: '100%',
-                marginBottom: '8px',
-                border: '2px solid var(--line)',
-                borderRadius: 'var(--radius)',
-              }}
-              aria-label={t('reportZipQuestion')}
+              className="field field-zip"
             />
             {matchedZip && <p className="note">{matchedZip.label}</p>}
             {zipError && (
-              <p role="alert" className="note" style={{ color: 'red' }}>
+              <p role="alert" className="note error">
                 {t('reportZipError')}
               </p>
             )}
@@ -662,9 +674,9 @@ export function Report() {
               {t('reportOptionalMore')}
             </button>
           </div>
-          {submitting && <p className="note" aria-live="polite">{t('reportSending')}</p>}
-          {submitError && (
-            <p role="alert" className="note" style={{ color: 'red' }}>{t('reportError')}</p>
+          <p className="note" aria-live="polite">{submitting ? t('reportSending') : ''}</p>
+          {(submitError || rateLimited) && (
+            <p role="alert" className="note error">{rateLimited ? t('reportRateLimited') : t('reportError')}</p>
           )}
         </StepWrapper>
       )
@@ -739,10 +751,10 @@ export function Report() {
               {t('reportNotSure')}
             </button>
           </div>
-          {submitting && <p className="note" aria-live="polite">{t('reportSending')}</p>}
-          {submitError && (
+          <p className="note" aria-live="polite">{submitting ? t('reportSending') : ''}</p>
+          {(submitError || rateLimited) && (
             <>
-              <p role="alert" className="note" style={{ color: 'red' }}>{t('reportError')}</p>
+              <p role="alert" className="note error">{rateLimited ? t('reportRateLimited') : t('reportError')}</p>
               <div className="actions">
                 <button type="button" className="button button-primary"
                   onClick={() => void submitDraft()}>
@@ -764,6 +776,7 @@ export function Report() {
           <p>{t('reportThanksNaloxoneBody')}</p>
           <p>
             <a
+              className="link-block"
               href="https://recoveryallianceelpaso.org"
               target="_blank"
               rel="noopener noreferrer"
@@ -777,6 +790,7 @@ export function Report() {
           <p className="note">{t('gsCatDisclaimer')}</p>
           <p>
             <a
+              className="link-block"
               href="https://statutes.capitol.texas.gov/Docs/HS/htm/HS.481.htm#481.1151"
               target="_blank"
               rel="noopener noreferrer"

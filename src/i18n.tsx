@@ -88,7 +88,7 @@ const en = {
   reportNotSure: 'Not sure',
 
   // Report flow — naloxone used step
-  reportNaloxoneUsedQuestion: 'Was naloxone (Narcan) given?',
+  reportNaloxoneUsedQuestion: 'Was naloxone given?',
 
   // Report flow — naloxone doses step
   reportNaloxoneDosesQuestion: 'How many doses were given?',
@@ -349,7 +349,7 @@ const es: Record<StringKey, string> = {
   reportNotSure: 'No estoy seguro/a',
 
   // Report flow — naloxone used step
-  reportNaloxoneUsedQuestion: '¿Se dio naloxona (Narcan)?',
+  reportNaloxoneUsedQuestion: '¿Se dio naloxona?',
 
   // Report flow — naloxone doses step
   reportNaloxoneDosesQuestion: '¿Cuántas dosis se dieron?',

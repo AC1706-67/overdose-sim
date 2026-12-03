@@ -201,8 +201,9 @@ export function Report() {
   const [draft, setDraft] = useState<ReportDraft>({})
   const [stepIndex, setStepIndex] = useState(0)
 
-  // ZIP code list loaded once on mount; useRef so updates don't trigger re-renders
-  const zipCodesRef = useRef<ZipCode[]>([])
+  // ZIP code list loaded once on mount; null until it arrives. Must be state, not
+  // a ref: a ZIP typed before the list loads has to be rechecked when it does.
+  const [zipCodes, setZipCodes] = useState<ZipCode[] | null>(null)
   const [zipLoadError, setZipLoadError] = useState(false)
 
   // Submission state
@@ -213,7 +214,6 @@ export function Report() {
 
   // ZIP step local state
   const [zipInput, setZipInput] = useState('')
-  const [zipError, setZipError] = useState(false)
 
   // Computed from draft on every render
   const sequence = stepSequence(draft)
@@ -243,7 +243,7 @@ export function Report() {
   async function loadZipCodes() {
     try {
       const codes = await getZipCodes()
-      zipCodesRef.current = codes
+      setZipCodes(codes)
       setZipLoadError(false)
     } catch {
       setZipLoadError(true)
@@ -297,18 +297,13 @@ export function Report() {
 
   // Find the ZipCode object matching the current 5-digit input
   const matchedZip =
-    zipInput.length === 5 ? zipCodesRef.current.find(z => z.zip === zipInput) : undefined
+    zipInput.length === 5 ? zipCodes?.find(z => z.zip === zipInput) : undefined
 
-  // Update zip error as user types
+  // Only call a ZIP wrong once the list has loaded
+  const zipError = zipInput.length === 5 && zipCodes !== null && !matchedZip
+
   function handleZipChange(value: string) {
-    const digits = value.replace(/\D/g, '')
-    setZipInput(digits)
-    if (digits.length === 5) {
-      const match = zipCodesRef.current.find(z => z.zip === digits)
-      setZipError(!match)
-    } else {
-      setZipError(false)
-    }
+    setZipInput(value.replace(/\D/g, ''))
   }
 
   // Computed wrapper props — passed to the module-level StepWrapper on every render

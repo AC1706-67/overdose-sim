@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check English/Spanish parity in i18n",
+      "trigger": "PostFileSave",
+      "description": "When src/i18n.tsx is saved, verify every English key has a Spanish key and no Spanish text is empty or still English. Report only.",
+      "matcher": "src[\\\\/]i18n\\.tsx$",
+      "action": {
+        "type": "agent",
+        "prompt": "src/i18n.tsx was just saved. Read it and compare the English strings object (`en`) with the Spanish one (`es`). List: (1) every English key missing from Spanish, (2) any Spanish key with no English counterpart, (3) any Spanish value that is empty or whitespace, (4) any Spanish value identical to its English value or clearly still written in English (ignore proper names and terms that are legitimately the same in both languages, such as 'Overdose SIM' or '911', and say so if you skip any). Report each by key name with the offending value. If everything matches, reply with one line saying so. Report only. Do not edit any file."
+      }
+    }
+  ]
+}

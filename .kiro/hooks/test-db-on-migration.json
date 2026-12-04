@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run DB tests on migration change",
+      "trigger": "PostFileSave",
+      "description": "When a migration file is saved or created, run npm run test:db and report results.",
+      "matcher": "supabase[\\\\/]migrations[\\\\/].*\\.sql$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in supabase/migrations/ was just saved. Run `npm run test:db` from the workspace root. If every test passes, reply with one line saying so. If any privacy or database test fails, report in detail: the test name, the error output, which privacy rule it protects (from the privacy steering rules), and the likely cause in the migration. Propose a fix as a suggestion only. Do not edit any file. Never edit an already-applied migration; suggest a new migration file instead."
+      }
+    }
+  ]
+}
